@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extractor Automático de Texto</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .upload-area {
+            border: 3px dashed #667eea;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            background: #f8f9ff;
+            margin: 20px 0;
+            transition: all 0.3s;
+        }
+        .upload-area:hover {
+            border-color: #764ba2;
+            background: #f0f2ff;
+        }
+        .upload-area.dragover {
+            border-color: #764ba2;
+            background: #e8ebff;
+        }
+        input[type="file"] {
+            display: none;
+        }
+        .file-label {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        .file-label:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+        button:hover:not(:disabled) {
+            background: #764ba2;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        #result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9ff;
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            display: none;
+        }
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #667eea;
+        }
+        .error {
+            background: #ffe6e6;
+            color: #d32f2f;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .file-name {
+            margin-top: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Extractor de Texto de PDF/Imagen</h1>
+        <p class="subtitle">Extrae texto automáticamente usando OCR</p>
+        
+        <div class="upload-area" id="uploadArea">
+            <p style="font-size: 18px; margin-bottom: 20px;">📄 Arrastra tu archivo aquí o haz clic para seleccionar</p>
+            <label for="fileInput" class="file-label">Seleccionar Archivo</label>
+            <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg">
+            <div class="file-name" id="fileName"></div>
+        </div>
+        
+        <button id="extractBtn" onclick="extractText()" disabled>Extraer Texto</button>
+        
+        <div id="result"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const extractBtn = document.getElementById('extractBtn');
+        const resultDiv = document.getElementById('result');
+        const uploadArea = document.getElementById('uploadArea');
+        const fileName = document.getElementById('fileName');
+
+        // Manejar selección de archivo
+        fileInput.addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                extractBtn.disabled = false;
+                fileName.textContent = 'Archivo seleccionado: ' + e.target.files[0].name;
+            }
+        });
+
+        // Drag and drop
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            if (e.dataTransfer.files.length > 0) {
+                fileInput.files = e.dataTransfer.files;
+                extractBtn.disabled = false;
+                fileName.textContent = 'Archivo seleccionado: ' + e.dataTransfer.files[0].name;
+            }
+        });
+
+        async function extractText() {
+            const file = fileInput.files[0];
+            if (!file) {
+                alert('Por favor selecciona un archivo');
+                return;
+            }
+
+            extractBtn.disabled = true;
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '<div class="loading">⏳ Procesando... Esto puede tomar unos minutos. Por favor espera...</div>';
+
+            try {
+                // Si es PDF, necesitamos convertirlo a imagen primero
+                if (file.type === 'application/pdf') {
+                    resultDiv.innerHTML = '<div class="loading">⚠️ Los PDFs necesitan convertirse a imagen primero.<br><br>Por favor:<br>1. Convierte el PDF a imagen (PNG/JPG) usando <a href="https://www.ilovepdf.com/es/pdf_a_jpg" target="_blank">ILovePDF</a><br>2. O usa <a href="https://drive.google.com" target="_blank">Google Drive</a> (sube PDF > Abrir con Google Docs)</div>';
+                    extractBtn.disabled = false;
+                    return;
+                }
+
+                // Procesar imagen con Tesseract.js
+                resultDiv.innerHTML = '<div class="loading">🔄 Inicializando OCR...<br>Esto puede tomar 30-60 segundos</div>';
+
+                const { data: { text } } = await Tesseract.recognize(file, 'spa+eng', {
+                    logger: m => {
+                        if (m.status === 'recognizing text') {
+                            const progress = Math.round(m.progress * 100);
+                            resultDiv.innerHTML = `<div class="loading">📝 Reconociendo texto... ${progress}%<br>Por favor espera...</div>`;
+                        } else if (m.status === 'loading tesseract core') {
+                            resultDiv.innerHTML = '<div class="loading">📦 Cargando motor OCR...<br>Primera vez puede tardar más</div>';
+                        }
+                    }
+                });
+
+                if (text && text.trim()) {
+                    resultDiv.innerHTML = `
+                        <div class="success">✅ ¡Texto extraído exitosamente!</div>
+                        <h3 style="margin-top: 20px; margin-bottom: 10px;">Texto Extraído:</h3>
+                        <div style="background: white; padding: 15px; border-radius: 8px; border: 1px solid #ddd; max-height: 300px; overflow-y: auto;">
+                            <pre style="white-space: pre-wrap; font-family: 'Courier New', monospace; font-size: 13px;">${text}</pre>
+                        </div>
+                        <button onclick="copyText()" style="margin-top: 15px; background: #4caf50;">📋 Copiar Texto</button>
+                        <button onclick="saveText()" style="margin-top: 10px; background: #2196f3;">💾 Guardar como TXT</button>
+                    `;
+                    window.extractedText = text;
+                } else {
+                    resultDiv.innerHTML = '<div class="error">❌ No se pudo extraer texto. La imagen podría no contener texto legible.</div>';
+                }
+
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Error: ${error.message}<br><br>Intenta con una imagen de mejor calidad o usa Google Drive para PDFs.</div>`;
+                console.error(error);
+            }
+
+            extractBtn.disabled = false;
+        }
+
+        function copyText() {
+            if (window.extractedText) {
+                navigator.clipboard.writeText(window.extractedText).then(() => {
+                    alert('✅ Texto copiado al portapapeles!\n\nAhora pégalo aquí en el chat y yo lo organizaré en el sitio web.');
+                });
+            }
+        }
+
+        function saveText() {
+            if (window.extractedText) {
+                const blob = new Blob([window.extractedText], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'texto_extraido.txt';
+                a.click();
+                URL.revokeObjectURL(url);
+            }
+        }
+    </script>
+</body>
+</html>

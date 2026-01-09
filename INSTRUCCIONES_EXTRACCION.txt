@@ -1,0 +1,40 @@
+INSTRUCCIONES PARA EXTRAER TEXTO DEL PDF (RECOMENDADO)
+=======================================================
+
+OPCIÓN 1: Google Drive (MÁS FÁCIL, GRATIS Y PRECISO) ⭐ RECOMENDADO
+--------------------------------------------------------------------
+1. Ve a https://drive.google.com
+2. Sube el archivo PDF "Everything a Product Manager actually does.pdf"
+3. Haz clic derecho en el archivo > "Abrir con" > "Google Docs"
+4. Google Docs automáticamente extraerá el texto de la imagen usando OCR
+5. Espera unos segundos mientras procesa
+6. Copia TODO el texto extraído (Ctrl+A, Ctrl+C)
+7. Pégalo aquí en el chat y yo lo organizaré en el sitio web
+
+OPCIÓN 2: i2OCR (GRATIS, SIN REGISTRO)
+---------------------------------------
+1. Ve a https://www.i2ocr.com/es
+2. Haz clic en "Select file" y sube tu PDF
+3. Selecciona idioma: Spanish + English
+4. Haz clic en "Extract Text"
+5. Copia el texto y pégalo aquí
+
+OPCIÓN 3: PDFSmart (GRATIS)
+----------------------------
+1. Ve a https://www.pdfsmart.com/es/reconocimiento-de-texto
+2. Sube el PDF
+3. Espera a que procese
+4. Copia el texto extraído
+
+OPCIÓN 4: OnlineOCR.net (GRATIS, límite de páginas)
+---------------------------------------------------
+1. Ve a https://www.onlineocr.net/
+2. Sube el PDF
+3. Selecciona idioma: Spanish + English
+4. Haz clic en "Convert"
+5. Copia el texto
+
+NOTA IMPORTANTE:
+Una vez que extraigas el texto, simplemente pégalo aquí en el chat
+y yo me encargaré de organizarlo exactamente como está en el diagrama
+pero de forma clara y estructurada en el sitio web.

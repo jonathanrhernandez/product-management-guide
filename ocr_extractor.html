@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extractor de Texto de PDF/Imagen</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        .upload-area {
+            border: 2px dashed #6366f1;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            margin: 20px 0;
+            background: #f9fafb;
+        }
+        input[type="file"] {
+            margin: 20px 0;
+        }
+        button {
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #4f46e5;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 6px;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .note {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Extractor de Texto de PDF/Imagen</h1>
+        <div class="note">
+            <strong>Nota:</strong> Este extractor funciona mejor con imágenes. Si tu PDF es una imagen escaneada, 
+            primero conviértelo a imagen (PNG/JPG) o usa las herramientas sugeridas abajo.
+        </div>
+        
+        <div class="upload-area">
+            <h3>Sube una imagen del diagrama</h3>
+            <input type="file" id="imageInput" accept="image/*,.pdf">
+            <br>
+            <button onclick="extractText()">Extraer Texto</button>
+        </div>
+        
+        <div id="result"></div>
+        
+        <div class="note" style="margin-top: 30px;">
+            <strong>Alternativas:</strong>
+            <ul>
+                <li>Usa <a href="https://www.onlineocr.net/" target="_blank">OnlineOCR.net</a> para PDFs</li>
+                <li>Usa <a href="https://www.ilovepdf.com/es/pdf_a_jpg" target="_blank">ILovePDF</a> para convertir PDF a imagen primero</li>
+                <li>Usa Google Drive: sube el PDF, abre con Google Docs (extrae texto automáticamente)</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Esta es una versión básica que requiere Tesseract.js
+        // Para una solución completa, necesitarías cargar la biblioteca Tesseract.js
+        
+        async function extractText() {
+            const fileInput = document.getElementById('imageInput');
+            const resultDiv = document.getElementById('result');
+            
+            if (!fileInput.files || !fileInput.files[0]) {
+                alert('Por favor, selecciona un archivo');
+                return;
+            }
+            
+            resultDiv.innerHTML = 'Cargando biblioteca OCR... Esto puede tomar un momento...';
+            
+            // Cargar Tesseract.js desde CDN
+            if (typeof Tesseract === 'undefined') {
+                const script = document.createElement('script');
+                script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js';
+                script.onload = () => performOCR(fileInput.files[0]);
+                document.head.appendChild(script);
+            } else {
+                performOCR(fileInput.files[0]);
+            }
+        }
+        
+        async function performOCR(file) {
+            const resultDiv = document.getElementById('result');
+            
+            try {
+                resultDiv.innerHTML = 'Procesando imagen con OCR... Por favor espera...';
+                
+                const { data: { text } } = await Tesseract.recognize(file, 'spa+eng', {
+                    logger: m => {
+                        if (m.status === 'recognizing text') {
+                            resultDiv.innerHTML = `Procesando... ${Math.round(m.progress * 100)}%`;
+                        }
+                    }
+                });
+                
+                resultDiv.innerHTML = '<h3>Texto Extraído:</h3><pre>' + text + '</pre>';
+                
+                // Crear botón para copiar
+                const copyBtn = document.createElement('button');
+                copyBtn.textContent = 'Copiar Texto';
+                copyBtn.onclick = () => {
+                    navigator.clipboard.writeText(text);
+                    alert('Texto copiado al portapapeles');
+                };
+                resultDiv.appendChild(copyBtn);
+                
+            } catch (error) {
+                resultDiv.innerHTML = '<p style="color: red;">Error: ' + error.message + '</p>';
+                console.error(error);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo lo que hace un Product Manager</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="header-top">
+          <button id="languageBtn" class="language-btn">ES</button>
+        </div>
+        <h1
+          class="title"
+          data-es="Todo lo que hace un Product Manager"
+          data-en="Everything a Product Manager Actually Does"
+        >
+          Everything a Product Manager Actually Does
+        </h1>
+        <p
+          class="subtitle"
+          data-es="Una guía completa de las responsabilidades y actividades de un Product Manager"
+          data-en="A complete guide to the responsibilities and activities of a Product Manager"
+        >
+          A complete guide to the responsibilities and activities of a Product
+          Manager
+        </p>
+
+        <!-- Tabs Navigation -->
+        <div class="tabs-container">
+          <div class="tabs">
+            <button
+              class="tab-button active"
+              data-tab="intro"
+              data-es="Inicio"
+              data-en="Home"
+            >
+              Home
+            </button>
+            <button
+              class="tab-button"
+              data-tab="strategic"
+              data-es="Estratégico"
+              data-en="Strategic"
+            >
+              Strategic
+            </button>
+            <button
+              class="tab-button"
+              data-tab="tactical"
+              data-es="Táctico"
+              data-en="Tactical"
+            >
+              Tactical
+            </button>
+            <button
+              class="tab-button"
+              data-tab="meetings"
+              data-es="Reuniones"
+              data-en="Meetings"
+            >
+              Meetings
+            </button>
+            <button
+              class="tab-button"
+              data-tab="templates"
+              data-es="Plantillas"
+              data-en="Templates"
+            >
+              Templates
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="container">
+        <!-- Tab Content -->
+        <section class="content-section">
+          <!-- Tab Intro -->
+          <div id="introTab" class="tab-content active">
+            <div class="intro-content">
+              <h2
+                class="intro-title"
+                data-es="¿Qué es un Product Manager?"
+                data-en="What is a Product Manager?"
+              >
+                What is a Product Manager?
+              </h2>
+              <p
+                class="intro-main-text"
+                data-es="Product manager gestiona la estrategia de un producto desde su ideación hasta que se entrega al mercado"
+                data-en="Product manager manages a product's strategy from its ideation until it is delivered to the market"
+              >
+                Product manager manages a product's strategy from its ideation
+                until it is delivered to the market
+              </p>
+
+              <div class="pm-pillars">
+                <h3
+                  class="pillars-title"
+                  data-es="Los tres pilares del Product Manager"
+                  data-en="The three pillars of a Product Manager"
+                >
+                  The three pillars of a Product Manager
+                </h3>
+                <div class="pillars-grid">
+                  <div class="pillar-card">
+                    <div class="pillar-number">1</div>
+                    <h4 data-es="Conocimiento" data-en="Knowledge">
+                      Knowledge
+                    </h4>
+                  </div>
+                  <div class="pillar-card">
+                    <div class="pillar-number">2</div>
+                    <h4 data-es="Experiencia" data-en="Experience">
+                      Experience
+                    </h4>
+                  </div>
+                  <div class="pillar-card clickable-pillar" id="metricsPillar">
+                    <div class="pillar-number">3</div>
+                    <h4 data-es="Métricas" data-en="Metrics">Metrics</h4>
+                    <span class="pillar-icon">ℹ️</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pm-principles">
+                <h3
+                  class="principles-title"
+                  data-es="Principios fundamentales"
+                  data-en="Fundamental principles"
+                >
+                  Fundamental principles
+                </h3>
+
+                <div class="principle-item">
+                  <div class="principle-icon">💡</div>
+                  <div class="principle-content">
+                    <p
+                      class="principle-quote"
+                      data-es="Si no tienes una visión, no tendrás un producto."
+                      data-en="If you don't have a vision, you won't have a product."
+                    >
+                      "Si no tienes una visión, no tendrás un producto."
+                    </p>
+                  </div>
+                </div>
+
+                <div class="principle-item">
+                  <div class="principle-icon">🎨</div>
+                  <div class="principle-content">
+                    <h4
+                      data-es="Dibujar la experiencia desde la perspectiva del usuario"
+                      data-en="Design the experience from the user's perspective"
+                    >
+                      Dibujar la experiencia desde la perspectiva del usuario
+                    </h4>
+                  </div>
+                </div>
+
+                <div class="principle-item">
+                  <div class="principle-icon">🔮</div>
+                  <div class="principle-content">
+                    <h4
+                      data-es="Imaginar el futuro"
+                      data-en="Imagine the future"
+                    >
+                      Imaginar el futuro
+                    </h4>
+                    <p
+                      data-es="Tener una tesis de hacia dónde va tu producto y hacia dónde va la tecnología."
+                      data-en="Have a thesis about where your product is going and where technology is heading."
+                    >
+                      Tener una tesis de hacia dónde va tu producto y hacia
+                      dónde va la tecnología.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="principle-item">
+                  <div class="principle-icon">🔍</div>
+                  <div class="principle-content">
+                    <h4
+                      data-es="Entender el problema"
+                      data-en="Understand the problem"
+                    >
+                      Entender el problema
+                    </h4>
+                    <ul>
+                      <li
+                        data-es="Hablar con el usuario"
+                        data-en="Talk to users"
+                      >
+                        Hablar con el usuario
+                      </li>
+                      <li
+                        data-es="Ver mucho software"
+                        data-en="See a lot of software"
+                      >
+                        Ver mucho software
+                      </li>
+                      <li
+                        data-es="Tener una mínima hipótesis de cómo quisieras que fuera ese futuro"
+                        data-en="Have a minimal hypothesis of how you would like that future to be"
+                      >
+                        Tener una mínima hipótesis de cómo quisieras que fuera
+                        ese futuro
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="principle-item">
+                  <div class="principle-icon">⚖️</div>
+                  <div class="principle-content">
+                    <h4
+                      data-es="Sesgos inconscientes"
+                      data-en="Unconscious biases"
+                    >
+                      Sesgos inconscientes
+                    </h4>
+                    <p
+                      data-es="Se resuelven hablando con usuarios, lanzando y probando nuevas cosas."
+                      data-en="They are resolved by talking to users, launching and testing new things."
+                    >
+                      Se resuelven hablando con usuarios, lanzando y probando
+                      nuevas cosas.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="principle-item highlight">
+                  <div class="principle-icon">🚨</div>
+                  <div class="principle-content">
+                    <p
+                      class="principle-quote"
+                      data-es="Todo es mentira hasta que lo pruebas con usuarios."
+                      data-en="Everything is a lie until you test it with users."
+                    >
+                      "Todo es mentira hasta que lo pruebas con usuarios."
+                    </p>
+                    <p
+                      class="principle-subtext"
+                      data-es="Cómo: Lanzar, medir, hablar, iterar."
+                      data-en="How: Launch, measure, talk, iterate."
+                    >
+                      Cómo: Lanzar, medir, hablar, iterar.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="principle-item highlight">
+                  <div class="principle-icon">⏰</div>
+                  <div class="principle-content">
+                    <p
+                      class="principle-quote"
+                      data-es="Si no te sientes avergonzado del producto que lanzas es porque te demoraste en lanzarlo."
+                      data-en="If you don't feel embarrassed about the product you launch, it's because you took too long to launch it."
+                    >
+                      "Si no te sientes avergonzado del producto que lanzas es
+                      porque te demoraste en lanzarlo."
+                    </p>
+                  </div>
+                </div>
+
+                <div class="principle-item">
+                  <div class="principle-icon">👥</div>
+                  <div class="principle-content">
+                    <h4 data-es="Hablar con usuarios" data-en="Talk to users">
+                      Hablar con usuarios
+                    </h4>
+                    <p
+                      data-es="Es fácil y basta con hablar con unos 20."
+                      data-en="It's easy and it's enough to talk to about 20."
+                    >
+                      Es fácil y basta con hablar con unos 20.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="principle-item highlight">
+                  <div class="principle-icon">🔄</div>
+                  <div class="principle-content">
+                    <h4
+                      data-es="Métricas + Testimonios = Iteración"
+                      data-en="Metrics + Testimonials = Iteration"
+                    >
+                      Métricas + Testimonios = Iteración
+                    </h4>
+                  </div>
+                </div>
+
+                <div class="principle-item">
+                  <div class="principle-icon">🎨</div>
+                  <div class="principle-content">
+                    <h4
+                      data-es="Saber bases del diseño"
+                      data-en="Know design basics"
+                    >
+                      Saber bases del diseño
+                    </h4>
+                  </div>
+                </div>
+
+                <div class="principle-item">
+                  <div class="principle-icon">💻</div>
+                  <div class="principle-content">
+                    <h4
+                      data-es="Prueba mucho software"
+                      data-en="Test a lot of software"
+                    >
+                      Prueba mucho software
+                    </h4>
+                  </div>
+                </div>
+
+                <div class="principle-item">
+                  <div class="principle-icon">🧠</div>
+                  <div class="principle-content">
+                    <h4 data-es="Intuición" data-en="Intuition">Intuición</h4>
+                    <p
+                      data-es="Experiencia, perspectiva y conocimiento."
+                      data-en="Experience, perspective and knowledge."
+                    >
+                      Experiencia, perspectiva y conocimiento.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="principle-item">
+                  <div class="principle-icon">💬</div>
+                  <div class="principle-content">
+                    <h4
+                      data-es="Dar y recibir feedback"
+                      data-en="Give and receive feedback"
+                    >
+                      Dar y recibir feedback
+                    </h4>
+                  </div>
+                </div>
+
+                <div class="principle-item">
+                  <div class="principle-icon">📊</div>
+                  <div class="principle-content">
+                    <h4 data-es="Métricas" data-en="Metrics">Métricas</h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Estratégico -->
+          <div id="strategicTab" class="tab-content">
+            <div id="strategicContent" class="content-text">
+              <!-- Contenido estratégico -->
+            </div>
+          </div>
+          <div id="tacticalTab" class="tab-content">
+            <div id="tacticalContent" class="content-text">
+              <!-- Contenido táctico -->
+            </div>
+          </div>
+          <div id="meetingsTab" class="tab-content">
+            <div id="meetingsContent" class="content-text">
+              <!-- Contenido de reuniones -->
+            </div>
+          </div>
+          <div id="templatesTab" class="tab-content">
+            <div id="templatesContent" class="content-text">
+              <!-- Contenido de templates -->
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="detailModal" class="modal">
+      <div class="modal-content">
+        <span class="modal-close">&times;</span>
+        <h2 id="modalTitle"></h2>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <p>
+          &copy; 2026 -
+          <span
+            data-es="Todo lo que hace un Product Manager"
+            data-en="Everything a Product Manager Actually Does"
+            >Todo lo que hace un Product Manager</span
+          >
+        </p>
+      </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="metrics-data.js"></script>
+    <script src="enriched-data.js"></script>
+    <script src="templates-data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
